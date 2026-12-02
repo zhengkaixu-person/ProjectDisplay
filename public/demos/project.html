@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>项目互动预览</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f8fc;
+        color: #34435f;
+        font:
+          14px/1.6 'Microsoft YaHei',
+          sans-serif;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+        color: inherit;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #7192ec;
+        outline-offset: 3px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: #eef2fc;
+        padding: 28px 22px;
+        border-right: 1px solid #e1e7f2;
+      }
+      .logo {
+        font-size: 28px;
+        font-weight: 650;
+        color: #5b7ed2;
+        margin-bottom: 45px;
+      }
+      .sidebar button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 12px 16px;
+        margin: 8px 0;
+        color: #97a8c8;
+        border-radius: 6px;
+      }
+      .sidebar button.active {
+        background: white;
+        color: #6487d8;
+      }
+      .content {
+        padding: 35px 42px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        color: #a1aec5;
+        font-size: 12px;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        height: 28px;
+        width: 28px;
+        background: #dfe8fc;
+        color: #8a9fca;
+        border-radius: 50%;
+      }
+      .heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 35px 0 25px;
+      }
+      .heading h1 {
+        font-size: 28px;
+        font-weight: 550;
+      }
+      .heading p {
+        color: #9aa9c0;
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      .primary {
+        background: #7798ec;
+        color: white;
+        padding: 10px 19px;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 35px;
+      }
+      .stat {
+        padding: 23px;
+        background: white;
+        border: 1px solid #e4eaf5;
+        border-radius: 9px;
+        color: #9eaec8;
+        font-size: 12px;
+      }
+      .stat strong {
+        display: block;
+        font: 500 33px/1.7 sans-serif;
+        color: #7b96cd;
+      }
+      .stat small {
+        font-size: 10px;
+        color: #b5c1d4;
+      }
+      .tabs {
+        display: flex;
+        gap: 22px;
+        margin: 20px 0;
+        color: #b0bdd1;
+        font-size: 12px;
+      }
+      .tabs button {
+        padding: 8px 3px;
+      }
+      .tabs button.active {
+        color: #6e8fd7;
+        border-bottom: 2px solid #89a6e7;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .column {
+        padding: 14px;
+        border-radius: 9px;
+        background: #edf1f8;
+      }
+      .column-title {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 12px;
+        color: #93a6c4;
+      }
+      .task {
+        padding: 17px 15px;
+        background: white;
+        border: 1px solid #e2e8f3;
+        border-radius: 7px;
+        margin-bottom: 12px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .task:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px #3a5a8910;
+      }
+      .task h2 {
+        font-size: 13px;
+        font-weight: 500;
+        color: #7790b9;
+      }
+      .task > p {
+        font-size: 10px;
+        color: #b0bed3;
+        margin-top: 7px;
+      }
+      .task-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 18px;
+        font-size: 10px;
+        color: #b3bed1;
+      }
+      .chip {
+        background: #eef3fd;
+        color: #9ab0d6;
+        border-radius: 3px;
+        padding: 3px 7px;
+        font-size: 9px;
+      }
+      .task button {
+        font-size: 9px;
+        color: #7799dd;
+        background: #edf3ff;
+        padding: 4px 7px;
+        border-radius: 4px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 20px;
+        color: white;
+        background: #627da6;
+        border-radius: 7px;
+        font-size: 12px;
+        z-index: 10;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .shop-body {
+        background: #f5f7f0;
+        color: #65755f;
+        min-height: 100vh;
+      }
+      .shop-nav {
+        padding: 28px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e1e7db;
+      }
+      .shop-brand {
+        font-family: SimSun, serif;
+        font-size: 28px;
+        letter-spacing: 3px;
+      }
+      .shop-nav > div {
+        display: flex;
+        gap: 30px;
+        color: #a0ad95;
+        font-size: 12px;
+      }
+      .shop-hero {
+        position: relative;
+        margin: 35px 8%;
+        padding: 55px;
+        background: #e6ebdd;
+        border-radius: 5px;
+        min-height: 300px;
+        overflow: hidden;
+      }
+      .shop-hero h1 {
+        font:
+          36px/1.7 SimSun,
+          serif;
+        color: #748466;
+      }
+      .shop-hero p {
+        font-size: 11px;
+        color: #a0ad95;
+        margin-top: 15px;
+      }
+      .vessels {
+        position: absolute;
+        right: 100px;
+        bottom: 25px;
+        width: 240px;
+        height: 200px;
+      }
+      .vessels i {
+        position: absolute;
+        background: linear-gradient(90deg, #c5bba1, #e1d9c6 45%, #bfb49a);
+        width: 90px;
+        height: 120px;
+        border-radius: 25% 25% 35% 35%;
+        left: 10px;
+        bottom: 0;
+        box-shadow: inset -10px 0 20px #aba18c20;
+      }
+      .vessels i:before {
+        content: '';
+        position: absolute;
+        left: 29px;
+        top: -23px;
+        width: 32px;
+        height: 33px;
+        background: #d3cab5;
+        border-radius: 6px 6px 0 0;
+      }
+      .vessels b {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 90px;
+        height: 70px;
+        border-radius: 10px 10px 35px 35px;
+        background: linear-gradient(90deg, #9bad91, #c4d0b8 45%, #95a88c);
+      }
+      .vessels b:after {
+        content: '';
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        right: -24px;
+        top: 10px;
+        border: 7px solid #a5b59a;
+        border-radius: 50%;
+      }
+      .shop-categories {
+        display: flex;
+        gap: 20px;
+        margin: 25px 8%;
+        font-size: 12px;
+        color: #9ca992;
+      }
+      .shop-categories button {
+        padding: 8px 14px;
+      }
+      .shop-categories button.active {
+        background: #e0e8d8;
+        border-radius: 5px;
+        color: #728767;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin: 20px 8% 50px;
+      }
+      .product > div {
+        height: 160px;
+        background: #e9ebdf;
+        border-radius: 5px;
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+      .product:nth-child(2n) > div {
+        background: #e2e8df;
+      }
+      .product i {
+        display: block;
+        width: 65px;
+        height: 75px;
+        background: linear-gradient(90deg, #bdc7af, #d6ddc7 40%, #b7c3a9);
+        border-radius: 7px 7px 25px 25px;
+      }
+      .product i.plate {
+        height: 16px;
+        width: 100px;
+        border-radius: 50%;
+        background: #d6cbb5;
+        box-shadow: 0 7px 0 #c6bba5;
+      }
+      .product i.linen {
+        width: 100px;
+        height: 75px;
+        background: repeating-linear-gradient(0deg, #d3c8af 0 1px, #d8cfbd 1px 4px);
+        border-radius: 3px;
+        transform: rotate(-8deg);
+      }
+      .product h2 {
+        font-size: 13px;
+        font-weight: 400;
+        margin-top: 14px;
+      }
+      .product p {
+        font-size: 10px;
+        color: #acb69f;
+        margin-top: 5px;
+      }
+      .product footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #8a9c7e;
+        margin-top: 13px;
+      }
+      .product button {
+        color: #8b9e80;
+        font-size: 11px;
+      }
+      .data-body {
+        padding: 36px 6%;
+        background: #f7f5fc;
+        min-height: 100vh;
+        color: #766a91;
+      }
+      .data-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+      .data-header h1 {
+        font-size: 23px;
+      }
+      .data-header select {
+        border: 1px solid #e1dcef;
+        background: white;
+        padding: 9px 16px;
+        color: #9589ac;
+        border-radius: 5px;
+      }
+      .data-body .stat strong {
+        color: #9683bd;
+      }
+      .data-body .stat {
+        border-color: #e9e2f3;
+      }
+      .chart-panel {
+        padding: 28px;
+        background: white;
+        border: 1px solid #e8e1f2;
+        border-radius: 10px;
+        margin-bottom: 25px;
+      }
+      .chart-panel h2 {
+        font-size: 15px;
+        font-weight: 400;
+      }
+      .chart-panel svg {
+        width: 100%;
+        height: 240px;
+        margin-top: 25px;
+      }
+      .chart-panel path {
+        transition: d 0.5s;
+      }
+      .chart-labels {
+        display: flex;
+        justify-content: space-between;
+        color: #c0b6d0;
+        font-size: 10px;
+      }
+      .data-bottom {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 11px;
+        margin-top: 22px;
+        color: #ab9ebd;
+      }
+      .bar-row i {
+        display: block;
+        height: 8px;
+        background: #d4c7eb;
+        border-radius: 5px;
+        flex: 1;
+      }
+      .bar-row:nth-child(2) i {
+        max-width: 80%;
+      }
+      .bar-row:nth-child(3) i {
+        max-width: 60%;
+      }
+      .notes-body {
+        background: #f3f3eb;
+        min-height: 100vh;
+        color: #69775d;
+        padding: 30px 8%;
+      }
+      .notes-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      .notes-header span {
+        font-size: 11px;
+        color: #9ba68d;
+      }
+      .notes-feature {
+        position: relative;
+        padding: 60px 0 220px;
+        overflow: hidden;
+        margin-top: 30px;
+      }
+      .notes-feature h1 {
+        font:
+          42px/1.7 SimSun,
+          serif;
+        position: relative;
+        z-index: 1;
+      }
+      .notes-feature p {
+        margin-top: 20px;
+        color: #9ba78e;
+        font-size: 12px;
+      }
+      .hills {
+        position: absolute;
+        bottom: 0;
+        inset-inline: 0;
+        height: 250px;
+        overflow: hidden;
+      }
+      .hills i {
+        position: absolute;
+        top: 130px;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        background: #cbd4bf;
+        transform: rotate(45deg);
+        border-radius: 25px;
+      }
+      .hills i:nth-child(2) {
+        left: 300px;
+        top: 70px;
+        background: #a8bb9e;
+      }
+      .hills i:nth-child(3) {
+        left: 650px;
+        background: #8fa889;
+      }
+      .route-list {
+        margin-top: 35px;
+      }
+      .route-list article {
+        border-bottom: 1px solid #dfe4d7;
+        padding: 25px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .route-list h2 {
+        font-size: 17px;
+        font-weight: 400;
+      }
+      .route-list p {
+        color: #9ba88d;
+        font-size: 12px;
+        margin-top: 7px;
+      }
+      .route-list button {
+        font-size: 12px;
+        background: #e2e9d9;
+        color: #819772;
+        padding: 8px 16px;
+        border-radius: 5px;
+      }
+      .notes-detail {
+        padding: 20px;
+        background: #e7eddf;
+        color: #91a184;
+        line-height: 2;
+        font-size: 13px;
+      }
+      .empty {
+        padding: 40px;
+        text-align: center;
+        color: #b0bdd1;
+      }
+      .about-view {
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        color: #8b9dba;
+      }
+      .about-view h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+      .about-view p {
+        line-height: 2;
+      }
+      @media (max-width: 650px) {
+        body {
+          font-size: 12px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: flex;
+          padding: 20px;
+          align-items: center;
+          gap: 8px;
+          border: 0;
+        }
+        .logo {
+          font-size: 23px;
+          margin: 0 auto 0 0;
+        }
+        .sidebar button {
+          width: auto;
+          padding: 8px;
+          margin: 0;
+          font-size: 10px;
+        }
+        .content {
+          padding: 22px;
+        }
+        .heading {
+          margin: 25px 0 20px;
+        }
+        .heading h1 {
+          font-size: 22px;
+        }
+        .heading p {
+          font-size: 10px;
+        }
+        .primary {
+          font-size: 10px;
+          padding: 8px 11px;
+        }
+        .stats {
+          gap: 9px;
+          margin-bottom: 25px;
+        }
+        .stat {
+          padding: 14px 11px;
+          font-size: 9px;
+        }
+        .stat strong {
+          font-size: 26px;
+        }
+        .stat small {
+          font-size: 8px;
+        }
+        .board {
+          grid-template-columns: 1fr;
+        }
+        .column {
+          padding: 14px;
+        }
+        .task {
+          padding: 17px;
+        }
+        .column:has(.task) .column-title {
+          font-size: 12px;
+        }
+        .tabs {
+          gap: 14px;
+        }
+        .task h2 {
+          font-size: 13px;
+        }
+        .task > p {
+          font-size: 10px;
+        }
+        .shop-nav {
+          padding: 27px 22px 17px;
+        }
+        .shop-brand {
+          font-size: 24px;
+        }
+        .shop-nav > div {
+          gap: 15px;
+          font-size: 10px;
+        }
+        .shop-hero {
+          margin: 22px;
+          padding: 30px 23px;
+          min-height: 285px;
+        }
+        .shop-hero h1 {
+          font-size: 29px;
+        }
+        .shop-hero p {
+          font-size: 9px;
+          max-width: 120px;
+          line-height: 1.9;
+        }
+        .vessels {
+          right: 30px;
+          bottom: 22px;
+          transform: scale(0.62);
+          transform-origin: right bottom;
+        }
+        .shop-categories {
+          margin: 20px 22px;
+          gap: 10px;
+          font-size: 11px;
+        }
+        .shop-categories button {
+          padding: 6px 12px;
+        }
+        .products {
+          grid-template-columns: repeat(2, 1fr);
+          margin: 20px 22px;
+          gap: 20px 15px;
+        }
+        .product > div {
+          height: 145px;
+        }
+        .product h2 {
+          font-size: 12px;
+        }
+        .product footer {
+          font-size: 10px;
+        }
+        .data-body {
+          padding: 30px 22px;
+        }
+        .data-header {
+          margin-bottom: 25px;
+        }
+        .data-header h1 {
+          font-size: 20px;
+        }
+        .data-header select {
+          font-size: 10px;
+          padding: 7px 10px;
+        }
+        .chart-panel {
+          padding: 20px;
+        }
+        .chart-panel svg {
+          height: 170px;
+        }
+        .data-bottom {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .notes-body {
+          padding: 28px 23px;
+        }
+        .notes-feature {
+          padding-top: 25px;
+          padding-bottom: 220px;
+        }
+        .notes-feature h1 {
+          font-size: 30px;
+        }
+        .notes-feature p {
+          font-size: 10px;
+        }
+        .hills i {
+          width: 350px;
+          height: 350px;
+          left: -100px;
+          top: 130px;
+        }
+        .hills i:nth-child(2) {
+          left: 130px;
+          top: 100px;
+        }
+        .hills i:nth-child(3) {
+          left: 320px;
+        }
+        .route-list h2 {
+          font-size: 15px;
+        }
+        .route-list p {
+          font-size: 10px;
+        }
+        .route-list button {
+          font-size: 10px;
+          padding: 7px 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script>
+      const root = document.getElementById('app'),
+        kind = new URLSearchParams(location.search).get('kind') || 'workspace'
+      let timer
+      function notify(message) {
+        const box = document.getElementById('toast')
+        box.textContent = message
+        box.classList.remove('hidden')
+        clearTimeout(timer)
+        timer = setTimeout(() => box.classList.add('hidden'), 2000)
+      }
+      const tasks = [
+        { name: '工作台交互优化', description: '整理筛选与任务操作的反馈', tag: '设计', column: 0 },
+        { name: '项目档案整理', description: '补充页面截图与实现说明', tag: '协作', column: 0 },
+        { name: '通用表单组件', description: '统一输入、校验和保存状态', tag: '开发', column: 1 },
+        { name: '移动端响应式', description: '完成 390px 视口适配', tag: '开发', column: 1 },
+        { name: '导航信息结构', description: '让常用功能更容易找到', tag: '设计', column: 2 },
+      ]
+      let filter = '全部任务'
+      function renderWorkspace() {
+        root.innerHTML = `<div class="layout"><aside class="sidebar"><div class="logo">w.</div>${['项目概览', '我的任务', '项目资料'].map((s, i) => `<button data-nav="${i}" class="${i === 0 ? 'active' : ''}">${s}</button>`).join('')}</aside><main class="content"><div class="top"><span>工作空间 / 项目概览</span><span class="avatar">旭</span></div><div class="heading"><div><h1>今天，专注重要的事。</h1><p>让工作有序，让协作简单。</p></div><button class="primary" id="new-task">新建任务</button></div><div class="stats"><div class="stat">进行中<strong>${String(tasks.filter((t) => t.column === 0).length).padStart(2, '0')}</strong><small>保持自己的节奏</small></div><div class="stat">待交付<strong>${String(tasks.filter((t) => t.column === 1).length).padStart(2, '0')}</strong><small>距离完成更近一点</small></div><div class="stat">已完成<strong>${String(tasks.filter((t) => t.column === 2).length).padStart(2, '0')}</strong><small>每一步都算数</small></div></div><div class="tabs">${['全部任务', '设计', '开发'].map((f) => `<button data-filter="${f}" class="${filter === f ? 'active' : ''}">${f}</button>`).join('')}</div><div class="board">${[
+          '进行中',
+          '待交付',
+          '已完成',
+        ]
+          .map(
+            (label, c) =>
+              `<section class="column"><div class="column-title">${label}<span>${tasks.filter((t) => t.column === c).length}</span></div>${
+                tasks
+                  .map((t, i) => ({ ...t, i }))
+                  .filter((t) => t.column === c && (filter === '全部任务' || t.tag === filter))
+                  .map(
+                    (t) =>
+                      `<article class="task"><h2>${t.name}</h2><p>${t.description}</p><div class="task-bottom"><span class="chip">${t.tag}</span><button data-task="${t.i}">${c === 2 ? '重新开始' : '推进任务'}</button></div></article>`,
+                  )
+                  .join('') || '<p class="empty">暂时没有任务</p>'
+              }</section>`,
+          )
+          .join('')}</div></main></div>`
+        root.querySelectorAll('[data-task]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              tasks[Number(b.dataset.task)].column = (tasks[Number(b.dataset.task)].column + 1) % 3
+              renderWorkspace()
+              notify('任务状态已更新')
+            }),
+        )
+        root.querySelectorAll('[data-filter]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              filter = b.dataset.filter
+              renderWorkspace()
+            }),
+        )
+        document.getElementById('new-task').onclick = () => {
+          tasks.unshift({
+            name: '一项新的小目标',
+            description: '从这里开始下一步',
+            tag: '设计',
+            column: 0,
+          })
+          renderWorkspace()
+          notify('新任务已加入看板')
+        }
+        root.querySelectorAll('[data-nav]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              if (b.dataset.nav === '0') {
+                renderWorkspace()
+                return
+              }
+              root.querySelectorAll('[data-nav]').forEach((x) => x.classList.remove('active'))
+              b.classList.add('active')
+              document.querySelector('.board').innerHTML =
+                b.dataset.nav === '1'
+                  ? '<div class="about-view"><h2>我的任务</h2><p>工作台交互优化<br>通用表单组件<br>移动端响应式适配</p></div>'
+                  : '<div class="about-view"><h2>项目资料</h2><p>交互设计说明<br>组件使用手册<br>项目交付清单</p></div>'
+            }),
+        )
+      }
+      let shopFilter = '全部',
+        bag = 0
+      const goods = [
+        ['手作陶杯', '器物', '温润釉色，刚好的握感', 89, ''],
+        ['亚麻桌布', '织物', '自然纹理，日常陪伴', 128, 'linen'],
+        ['浅口圆盘', '器物', '留住一餐的好心情', 76, 'plate'],
+        ['山色马克杯', '器物', '一点自然的颜色', 99, ''],
+      ]
+      function renderShop() {
+        root.innerHTML = `<main class="shop-body"><nav class="shop-nav"><span class="shop-brand">拾物</span><div><span>日常里的好物</span><button id="bag">购物袋 (${bag})</button></div></nav><section class="shop-hero"><h1>让日子，<br>慢一点。</h1><p>选一些喜欢的器物，<br>留一些自在的时间。</p><div class="vessels"><i></i><b></b></div></section><div class="shop-categories">${['全部', '器物', '织物'].map((c) => `<button data-cat="${c}" class="${shopFilter === c ? 'active' : ''}">${c}</button>`).join('')}</div><div class="products">${goods
+          .filter((g) => shopFilter === '全部' || g[1] === shopFilter)
+          .map(
+            (g) =>
+              `<article class="product"><div><i class="${g[4]}"></i></div><h2>${g[0]}</h2><p>${g[2]}</p><footer><span>¥ ${g[3]}</span><button class="add">加入购物袋</button></footer></article>`,
+          )
+          .join('')}</div></main>`
+        root.querySelectorAll('[data-cat]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              shopFilter = b.dataset.cat
+              renderShop()
+            }),
+        )
+        root.querySelectorAll('.add').forEach(
+          (b) =>
+            (b.onclick = () => {
+              bag++
+              renderShop()
+              notify('已加入购物袋')
+            }),
+        )
+        document.getElementById('bag').onclick = () =>
+          notify(bag ? `购物袋里有 ${bag} 件好物` : '购物袋还是空的，去挑一件喜欢的吧')
+      }
+      function renderData() {
+        root.innerHTML = `<main class="data-body"><header class="data-header"><h1>观测站 / 业务概览</h1><select id="period" aria-label="时间范围"><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option></select></header><div class="stats">${[
+          ['访问次数', '24,892'],
+          ['活跃用户', '8,246'],
+          ['平均停留', '04:32'],
+        ]
+          .map(
+            (s) =>
+              `<div class="stat">${s[0]}<strong data-stat>${s[1]}</strong><small>较上期有所增长</small></div>`,
+          )
+          .join(
+            '',
+          )}</div><section class="chart-panel"><h2>访问趋势</h2><svg viewBox="0 0 900 200" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c9b7ec" stop-opacity=".4"/><stop offset="1" stop-color="#c9b7ec" stop-opacity="0"/></linearGradient></defs><path id="fill" d="M0 155Q80 140 130 110T260 125T390 70T520 95T650 40T780 55T900 12V200H0Z" fill="url(#area)"/><path id="curve" d="M0 155Q80 140 130 110T260 125T390 70T520 95T650 40T780 55T900 12" stroke="#ab96d2" stroke-width="3" fill="none"/></svg><div class="chart-labels"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div></section><div class="data-bottom"><section class="chart-panel"><h2>访问来源</h2><div class="bar-row">直接访问<i></i>48%</div><div class="bar-row">搜索引擎<i></i>32%</div><div class="bar-row">其他渠道<i></i>20%</div></section><section class="chart-panel"><h2>访问设备</h2><div class="bar-row">桌面设备<i></i>68%</div><div class="bar-row">移动设备<i></i>28%</div><div class="bar-row">平板设备<i></i>4%</div></section></div></main>`
+        document.getElementById('period').onchange = (e) => {
+          const v = Number(e.target.value),
+            values = [
+              ((24892 * v) / 7).toLocaleString('en-US', { maximumFractionDigits: 0 }),
+              ((8246 * v) / 7).toLocaleString('en-US', { maximumFractionDigits: 0 }),
+              '04:32',
+            ]
+          root.querySelectorAll('[data-stat]').forEach((x, i) => (x.textContent = values[i]))
+          const d =
+            v === 7
+              ? 'M0 155Q80 140 130 110T260 125T390 70T520 95T650 40T780 55T900 12'
+              : v === 30
+                ? 'M0 170Q80 80 130 110T260 65T390 100T520 40T650 75T780 20T900 48'
+                : 'M0 130Q80 160 130 100T260 140T390 75T520 95T650 35T780 60T900 20'
+          document.getElementById('curve').setAttribute('d', d)
+          document.getElementById('fill').setAttribute('d', d + 'V200H0Z')
+          notify('时间范围已更新')
+        }
+      }
+      function renderNotes() {
+        root.innerHTML = `<main class="notes-body"><header class="notes-header">山野手记<span>把路上的风景，慢慢记下来。</span></header><section class="notes-feature"><h1>在山里，<br>找到自己的节奏。</h1><p>不赶路的时候，才真正看见路。</p><div class="hills"><i></i><i></i><i></i></div></section><div class="route-list">${[
+          ['莫干山 · 秋日步道', '6.8 km / 轻徒步 / 约 3 小时'],
+          ['安吉 · 竹林之间', '4.2 km / 漫步 / 约 2 小时'],
+          ['临安 · 山间来信', '9.1 km / 徒步 / 约 4 小时'],
+        ]
+          .map(
+            (r, i) =>
+              `<section><article><div><h2>${r[0]}</h2><p>${r[1]}</p></div><button data-route="${i}" aria-expanded="false">打开手记</button></article><div id="route-${i}" class="notes-detail hidden">上午出发，沿着林间步道慢慢走。带上水和一件薄外套，在山顶留一点时间看看远处。路上的风，比照片里更值得记住。</div></section>`,
+          )
+          .join('')}</div></main>`
+        root.querySelectorAll('[data-route]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              const node = document.getElementById('route-' + b.dataset.route),
+                closed = node.classList.toggle('hidden')
+              b.textContent = closed ? '打开手记' : '收起手记'
+              b.setAttribute('aria-expanded', String(!closed))
+            }),
+        )
+      }
+      if (kind === 'shop') renderShop()
+      else if (kind === 'data') renderData()
+      else if (kind === 'notes') renderNotes()
+      else renderWorkspace()
+    </script>
+  </body>
+</html>

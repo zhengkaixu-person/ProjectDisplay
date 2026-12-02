@@ -1,0 +1,175 @@
+package com.zkxproject.project_display.service;
+
+
+import com.zkxproject.project_display.entity.AuthSession;
+import com.zkxproject.project_display.exception.BusinessException;
+import com.zkxproject.project_display.mapper.AuthSessionMapper;
+
+import jakarta.websocket.Session;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.UUID;
+
+
+@Service
+public class SessionService {
+
+    @Autowired
+    JsonMapper jsonMapper;
+
+    @Autowired
+    AuthSessionMapper sessionMapper;
+
+    @Autowired
+    StringRedisTemplate redisTemplate;
+
+    private static final Logger log = LoggerFactory.getLogger(SessionService.class);
+
+    private static final String KEY_PREFIX = "auth:session:";
+
+/*
+*   管理员账号验证通过之后，创建登录会话。
+* */
+
+    @Transactional
+    public AuthSession createAdminSession(Long adminId){
+        if(adminId == null||adminId<=0){
+            throw new IllegalArgumentException("管理员ID不合法");
+        };
+        Instant issuedAt = Instant.now();
+        Instant expiresAt = issuedAt.plus(Duration.ofHours(2));
+        AuthSession session = new AuthSession(
+                UUID.randomUUID().toString(),
+                adminId.toString(),
+                "ADMIN",
+                issuedAt,
+                expiresAt,
+                null
+        );
+
+        int rows = sessionMapper.insertSession(session);
+
+        if(rows!=1){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,"会话保存失败"
+            );
+        }
+        writeCache(session);
+        return session;
+    }
+
+
+    /*
+    * 查询有效会话，首先通过redis查询
+    * */
+    public AuthSession getAdminSession(String sessionId){
+        if(sessionId==null||sessionId.isBlank()){
+            throw unauthorized();
+        }
+
+        String redisValue;
+        try{
+            redisValue = redisTemplate.opsForValue().get(KEY_PREFIX + sessionId);
+            if(redisValue==null||redisValue.isBlank()){
+                throw unauthorized();
+            }
+        }catch (DataAccessException e){
+            log.error("读取Redis会话失败", e);
+            throw unavailable();
+        }
+        // Redis没有回话，不回查数据库恢复
+        if(redisValue==null||redisValue.isBlank()){
+            throw unauthorized();
+        }
+
+        AuthSession session;
+
+
+        // 将查询到的redis中的value转成AuthSession
+        try{
+                session = jsonMapper.readValue(redisValue, AuthSession.class);
+        }catch (JacksonException e){
+            log.error("Json格式错误",e);
+            throw unauthorized();
+        }
+
+        // 检查会话内容
+        if(session==null||
+        !sessionId.equals(session.id())||
+        session.revokedAt()!=null||
+        session.expiresAt()==null||
+        !session.expiresAt().isAfter(Instant.now())){
+            throw unauthorized();
+        }
+        return session;
+    }
+
+
+    /*
+    * 主动退出或管理员注销
+    * */
+    public void revokeSession(String sessionId){
+        if(sessionId==null||sessionId.isBlank()){
+            throw unauthorized();
+        }
+
+        // 先提交数据库撤销状态
+        sessionMapper.revoke(sessionId);
+
+        try{
+            redisTemplate.delete(KEY_PREFIX + sessionId);
+        }catch (DataAccessException e){
+            log.warn("会话已撤销，但Redis缓存清理失败",e);
+        }
+        
+    }
+    // 把session写入redis
+    private void writeCache(AuthSession session){
+        Duration remaining = Duration.between(Instant.now(),session.expiresAt());
+
+        // duration 是 java8加入的时间段类，主要是秒和纳秒 计算两个时间直接的间隔
+        if(remaining.isNegative()||remaining.isZero()){
+            // 如果remaining是消极的，时间等于0的时候，表示已经到达了session的保留时间了，那么抛出未授权的异常
+            throw unauthorized();
+        }
+
+        // 通过jsonMapper把session转成json
+        String redisValue = jsonMapper.writeValueAsString(session);
+
+        try{
+            redisTemplate.opsForValue().set(
+                    KEY_PREFIX+session.id(),
+                    redisValue,
+                    remaining
+            );
+        }catch (DataAccessException e){
+            log.error("写入redis会话失败",e);
+            throw unavailable();
+        }
+    }
+    // 封装一个登录失效的异常
+    private BusinessException unauthorized(){
+        return new BusinessException(
+                HttpStatus.UNAUTHORIZED,"登录会话失效"
+        );
+    }
+    // 封装一个写入redis报错的异常
+    private BusinessException unavailable(){
+        return new BusinessException(
+                HttpStatus.SERVICE_UNAVAILABLE,"会话服务暂不可用，请稍后重试"
+        );
+    }
+
+
+}

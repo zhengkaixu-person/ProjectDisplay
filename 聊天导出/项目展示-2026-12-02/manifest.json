@@ -1,0 +1,342 @@
+{
+  "project": {
+    "id": "b53beca2-9eed-4522-a19a-09203b37cfcd",
+    "name": "项目展示",
+    "path": "D:\\ProjectDisplay"
+  },
+  "exportedAt": "2026-12-02T02:22:48.466Z",
+  "timezone": "Asia/Shanghai",
+  "archivedThreads": 0,
+  "threads": [
+    {
+      "threadId": "01a20bcd-6d75-7a93-897e-c6df7ffc94b8",
+      "title": "我现在需要写一个前后端项目，主要用于展示我的项目历史，最后会放到服务器上。你先帮我设计一套产品文档，我来确认一下。我的…",
+      "markdown": "聊天/01-我现在需要写一个前后端项目，主要用于展示我的项目历史，最后会放到服务器上。你先帮我设计一套产品文档，我来确认一下。我的…-01a20bcd.md",
+      "json": "原始数据/01a20bcd-6d75-7a93-897e-c6df7ffc94b8.json",
+      "toolLog": "原始数据/01a20bcd-6d75-7a93-897e-c6df7ffc94b8.tools.jsonl",
+      "counts": {
+        "user": 25,
+        "assistant": 68,
+        "tools": 249
+      },
+      "attachments": 1,
+      "incompleteTail": false
+    },
+    {
+      "threadId": "01a2107b-3484-7710-ae95-930f09339181",
+      "title": "处理项目后端问题",
+      "markdown": "聊天/02-处理项目后端问题-01a2107b.md",
+      "json": "原始数据/01a2107b-3484-7710-ae95-930f09339181.json",
+      "toolLog": "原始数据/01a2107b-3484-7710-ae95-930f09339181.tools.jsonl",
+      "counts": {
+        "user": 144,
+        "assistant": 182,
+        "tools": 92
+      },
+      "attachments": 24,
+      "incompleteTail": false
+    },
+    {
+      "threadId": "01a21618-671b-7083-90ef-fa42fafde8ca",
+      "title": "优化项目历史展示设计稿",
+      "markdown": "聊天/03-优化项目历史展示设计稿-01a21618.md",
+      "json": "原始数据/01a21618-671b-7083-90ef-fa42fafde8ca.json",
+      "toolLog": "原始数据/01a21618-671b-7083-90ef-fa42fafde8ca.tools.jsonl",
+      "counts": {
+        "user": 74,
+        "assistant": 101,
+        "tools": 109
+      },
+      "attachments": 15,
+      "incompleteTail": false
+    },
+    {
+      "threadId": "01a21ab4-c906-7d22-aa9f-2b7d8144a262",
+      "title": "生成项目模块需求文档",
+      "markdown": "聊天/04-生成项目模块需求文档-01a21ab4.md",
+      "json": "原始数据/01a21ab4-c906-7d22-aa9f-2b7d8144a262.json",
+      "toolLog": "原始数据/01a21ab4-c906-7d22-aa9f-2b7d8144a262.tools.jsonl",
+      "counts": {
+        "user": 2,
+        "assistant": 7,
+        "tools": 18
+      },
+      "attachments": 0,
+      "incompleteTail": false
+    }
+  ],
+  "copiedAssets": 40,
+  "missingAssets": 1,
+  "inventory": [
+    {
+      "path": "原始数据/01a20bcd-6d75-7a93-897e-c6df7ffc94b8.json",
+      "bytes": 88280,
+      "sha256": "9057b9611eb0c58269ab7e5b007eb8c99cd3d8537c0294d0a8319b863e0f0a1f"
+    },
+    {
+      "path": "原始数据/01a20bcd-6d75-7a93-897e-c6df7ffc94b8.tools.jsonl",
+      "bytes": 4708767,
+      "sha256": "a866bfc402a1a408eb2bcc85d8b86d961036504b984399c943291b9aa6ce1a81"
+    },
+    {
+      "path": "原始数据/01a2107b-3484-7710-ae95-930f09339181.json",
+      "bytes": 497047,
+      "sha256": "d0da49fac24191b3e3e2f47ddd33d5afb4cde22090e827047beb7e468ee8d75c"
+    },
+    {
+      "path": "原始数据/01a2107b-3484-7710-ae95-930f09339181.tools.jsonl",
+      "bytes": 886082,
+      "sha256": "d5930784ea37ec176f5913d5f3aeede7e182c2c55598f1c9221134dbf020b954"
+    },
+    {
+      "path": "原始数据/01a21618-671b-7083-90ef-fa42fafde8ca.json",
+      "bytes": 200605,
+      "sha256": "05a75f6da6301e7876b2c74657d07a272fda9866c260b0de0346e6fd746416a5"
+    },
+    {
+      "path": "原始数据/01a21618-671b-7083-90ef-fa42fafde8ca.tools.jsonl",
+      "bytes": 760329,
+      "sha256": "5a9e7f057b1738a21305fb9b30fb2ef4d9fd2e2651b2817c367685f228d07244"
+    },
+    {
+      "path": "原始数据/01a21ab4-c906-7d22-aa9f-2b7d8144a262.json",
+      "bytes": 6990,
+      "sha256": "641f068b7b1793657926c3f534b60274bb01f519ef50709ef75848bf32599a0c"
+    },
+    {
+      "path": "原始数据/01a21ab4-c906-7d22-aa9f-2b7d8144a262.tools.jsonl",
+      "bytes": 422057,
+      "sha256": "9bbb6795a29361b548ea0b8b3eba26a8460983f0269f1e8d912efb6e8b8f43ca"
+    },
+    {
+      "path": "目录索引.md",
+      "bytes": 2158,
+      "sha256": "38410b50138d784e631f60f9ed6297e32855df964fff855924f03d4342d3e073"
+    },
+    {
+      "path": "缺失附件.json",
+      "bytes": 98,
+      "sha256": "7e8b0a7a6a6bf9bdae6ce240e7afab2fa2ee440fa463b0cb6f62d799e63d8e14"
+    },
+    {
+      "path": "聊天/01-我现在需要写一个前后端项目，主要用于展示我的项目历史，最后会放到服务器上。你先帮我设计一套产品文档，我来确认一下。我的…-01a20bcd.md",
+      "bytes": 56452,
+      "sha256": "8b502bc6d78c1b0ccab8643a7c34a1f4bbed9fa59a9c30b30b5753060c133692"
+    },
+    {
+      "path": "聊天/02-处理项目后端问题-01a2107b.md",
+      "bytes": 375453,
+      "sha256": "3f068722cdb151275fafe0b92fdc69775c01edbb5830ef152e6dd50464f7091b"
+    },
+    {
+      "path": "聊天/03-优化项目历史展示设计稿-01a21618.md",
+      "bytes": 138360,
+      "sha256": "9cc046ed9047ac814d1f471a795379dacafa679f923e256bcb1b44282af09e1e"
+    },
+    {
+      "path": "聊天/04-生成项目模块需求文档-01a21ab4.md",
+      "bytes": 3360,
+      "sha256": "86e35d7418eb129699ad620548b32ca15401bdcffb258b4dc21e171ebe567bb7"
+    },
+    {
+      "path": "附件/038171dcfc-codex-clipboard-5a9932b6-7cda-4873-9ddc-5f7129af4407.png",
+      "bytes": 134631,
+      "sha256": "6a1a48e73bee9239422824cbb8beefcbf5611800d56725db8a9c37d33f3bd9d8"
+    },
+    {
+      "path": "附件/040ec903e4-codex-clipboard-84b16cb1-a28f-491b-8975-bf740a5cf828.png",
+      "bytes": 32609,
+      "sha256": "6e2611e7c63562bd8c2238a31d0457fc8a8f0bc9a9e43dbd0e7857a91761752d"
+    },
+    {
+      "path": "附件/0ed1af39e4-codex-clipboard-64a2b87f-bf4f-4bbf-b309-096669270580.png",
+      "bytes": 13546,
+      "sha256": "0d22ff85d83778f1e9c35fa02ade455e882f28177425eb94a9b22192f2c86280"
+    },
+    {
+      "path": "附件/14630b93cc-codex-clipboard-ee88c2ae-340d-43db-af51-de8d63255d2c.png",
+      "bytes": 62390,
+      "sha256": "ff06b544b6c74a20fe703aa09363b248920c89f1a48c68dda408c69e9ee2e365"
+    },
+    {
+      "path": "附件/1f43a90199-codex-clipboard-0272370f-5fb4-4367-8446-f472e994ec70.png",
+      "bytes": 124450,
+      "sha256": "4030e97d313e99f27ec40dc4fd63e5be9fb43217d3518920c7561a29b54be002"
+    },
+    {
+      "path": "附件/263be45b0e-codex-clipboard-c044f977-a667-49db-855d-802c9f2f3157.png",
+      "bytes": 51906,
+      "sha256": "dc58257f90b2df1e095653a3cc97dde247d2777a48e4fe9642ea886ec056fc8c"
+    },
+    {
+      "path": "附件/2f0afdde49-codex-clipboard-fdc23a19-8bb1-4d12-bfb0-ab4b310ce424.png",
+      "bytes": 57199,
+      "sha256": "f1b31deea8f8a233c5458e73d9d2a663114715ad5f656f635ee9605b6004243c"
+    },
+    {
+      "path": "附件/3216a53375-已粘贴的文本.txt",
+      "bytes": 16536,
+      "sha256": "22c6c69edf422412755bc5c4f2fea7e450d1d625e5e54558f7353d108cbc519e"
+    },
+    {
+      "path": "附件/36071c9cd0-codex-clipboard-6be23461-da2a-4528-b48f-346885a47e07.png",
+      "bytes": 60572,
+      "sha256": "edd82f9e3617981a67a6ed66a08c26fa60155314e3b6da34525f9a75a5c074ee"
+    },
+    {
+      "path": "附件/375f39173a-codex-clipboard-553166ab-b6bf-423e-ae9d-6e9b8e872a91.png",
+      "bytes": 63872,
+      "sha256": "eb5607c80f84357fb39ac50a37941a2d282ddd702331ff397279a5768e64f248"
+    },
+    {
+      "path": "附件/3898fe7ed3-codex-clipboard-f9fc6598-3872-4209-8773-4b14161fab34.png",
+      "bytes": 119361,
+      "sha256": "5fe79f2361e423e8a1fecb1134b848e4c8533de5c78808c575dc4cf262aa7c7c"
+    },
+    {
+      "path": "附件/423d1c469d-codex-clipboard-56261b75-02f7-4a73-9c1d-441ea8a689d2.png",
+      "bytes": 92263,
+      "sha256": "d42b9378ce545e2baa11a6163479202123804718f7484cbed8d2b03fc092c483"
+    },
+    {
+      "path": "附件/464342bf0d-codex-clipboard-72d984f5-a642-4d48-a81e-681565e40c6d.png",
+      "bytes": 94814,
+      "sha256": "5e756018ca7f807869ce700988841079f54f16d667cd061c1d98af6741496fed"
+    },
+    {
+      "path": "附件/470216d4da-codex-clipboard-aefe1ace-bde4-4ab4-bd96-71eabda455ce.png",
+      "bytes": 66664,
+      "sha256": "5b1ccfc7b4221daa93fbd394fd21e19e4e8765c58f8db9e216ee5a5e1cb276d2"
+    },
+    {
+      "path": "附件/4ef1e21f61-codex-clipboard-1ba81394-33b8-4794-96b8-6011c3c79a68.png",
+      "bytes": 209538,
+      "sha256": "5177c14ed33bb2c5ead9bbcd60249ef59d04106dae438b36576e0dd2b6785baa"
+    },
+    {
+      "path": "附件/4f0c7a0433-codex-clipboard-76a3fbfc-1b82-4aec-8b82-b778d1db2580.png",
+      "bytes": 64910,
+      "sha256": "57b94d8ea45026e472f4f7c7dcca2fdf1415a0428843d36826a7787ad0c1e039"
+    },
+    {
+      "path": "附件/5e8353e9aa-codex-clipboard-a0f1ef42-67ba-4fd1-abe0-004c3eba24a4.png",
+      "bytes": 33323,
+      "sha256": "2497f00a466841b113670849ea16d1a9bbae9e898f85c4965812edfc9d2ca7f1"
+    },
+    {
+      "path": "附件/63ea15e9ab-已粘贴的文本.txt",
+      "bytes": 7842,
+      "sha256": "04ac9660ee9fa073e195f706d2fb45768f39467f0f4a9e7fcdbb394cbf9295a9"
+    },
+    {
+      "path": "附件/6cea1398c8-codex-clipboard-1fa7aaf7-6741-4206-b0c7-12bf6a39f98f.png",
+      "bytes": 145751,
+      "sha256": "6bd804ee6696d3678cd9a2ae84f6a2c83da0947d0d298d949c6acd3e4c7cb83f"
+    },
+    {
+      "path": "附件/719fca2c4b-codex-clipboard-a9e15036-c0a9-4ea1-981b-3fbaa126c7b0.png",
+      "bytes": 111444,
+      "sha256": "a02f141f97e1197dc7b7bd757f839d0249ba4c4c2041226205f0b5aba60d78bf"
+    },
+    {
+      "path": "附件/72298b4a76-codex-clipboard-5f600f73-9ea9-4e31-8f28-0089b2c85498.png",
+      "bytes": 28490,
+      "sha256": "558346ea9a4d39796d67fd42340f28ff27ca88cb0b328af3cf48d396369e302c"
+    },
+    {
+      "path": "附件/7bd2b74985-codex-clipboard-e67f9349-e9cf-42e7-b285-43dbe5083c78.png",
+      "bytes": 31918,
+      "sha256": "40b6c54c531336c8e8c4d74b60ec8776fd2a4d7c32caa7c7608eaa413d1b6aea"
+    },
+    {
+      "path": "附件/870f6ce343-codex-clipboard-936f2d2d-5a99-4ab0-a4f4-d5a6ab2ffad8.png",
+      "bytes": 28249,
+      "sha256": "c6de31a603c32f925cc738eed6fc4240cd86977d8400951fd567e891363314a2"
+    },
+    {
+      "path": "附件/9883250462-codex-clipboard-0b42ecbf-03ce-4cc3-9362-68342e7cc2b8.png",
+      "bytes": 199141,
+      "sha256": "d26f47b6a4b61a007b0748bfc9cfb5ae81ba34e093a507b1ca5b8e3673b34232"
+    },
+    {
+      "path": "附件/9b492d8fb4-codex-clipboard-a18a2e7a-d166-420b-891c-414cfdbfc4ef.png",
+      "bytes": 115615,
+      "sha256": "8f3c46a2e5984055a6d4bc2bedde00593bd57c1ee4b44789d0a9df9bebd44f23"
+    },
+    {
+      "path": "附件/a550640d1b-codex-clipboard-8b561e84-ba66-42ea-9295-fb6b042a0ac0.png",
+      "bytes": 83666,
+      "sha256": "ecee310beaa96315ce06e0bb7f3a579dc29853a68c1c123c80af3546636581cc"
+    },
+    {
+      "path": "附件/a5ad05ec6a-codex-clipboard-c5c2a6b4-e951-4eda-883d-089726bb7acb.png",
+      "bytes": 12576,
+      "sha256": "dd36da58db45bda854e12edb8bbfb4fee2e225a8829450942e6ccc67ab4fce17"
+    },
+    {
+      "path": "附件/a8061fdac0-codex-clipboard-d4a89440-fe47-4441-92ec-2d43d59e22cc.png",
+      "bytes": 40529,
+      "sha256": "c344032f39461d2b02d89a04f0cef797dcc9f7abf904ef69b5f2f02c48c17912"
+    },
+    {
+      "path": "附件/aca89ccb6b-codex-clipboard-298fae33-8350-467a-8970-2157f00f4221.png",
+      "bytes": 82196,
+      "sha256": "9b270ed83f6ee38f26a30737ea8f8de097716d59b7f192f433b06039a9036899"
+    },
+    {
+      "path": "附件/ad1d990e49-codex-clipboard-62948d0f-f966-4d12-be52-811ca7958bbd.png",
+      "bytes": 97065,
+      "sha256": "e6a0a37c5a097d55580f30aa781d0ab830cf9d443c4b8d009d3c1ef471dcde0e"
+    },
+    {
+      "path": "附件/b8d031a4e8-codex-clipboard-9bd97f5d-cd73-443e-9b45-efe3edbc9555.png",
+      "bytes": 15384,
+      "sha256": "b463cd8cf8913e210faf2db28432404706607bc5067b42200d8f7a8e23ac9c9d"
+    },
+    {
+      "path": "附件/bc8712d29e-codex-clipboard-9d390a5f-d759-4f1a-bd36-dbac264929a0.png",
+      "bytes": 78849,
+      "sha256": "514688e697eabf6cd4465f17cc13ca26d0d7aa6ef7c759bb4cd904fe49caf147"
+    },
+    {
+      "path": "附件/c3cde2cae0-codex-clipboard-04c72d2b-607c-4696-8942-5af3425bbe82.png",
+      "bytes": 22481,
+      "sha256": "4870531d88a5c3021625e52587f69e66a16b0567f55d7e3ad3caa4847903b7d3"
+    },
+    {
+      "path": "附件/cd28167803-codex-clipboard-fc97609b-8cd9-4b56-bbde-9abbc8bf9d1b.png",
+      "bytes": 77767,
+      "sha256": "24a2dccbc3268982f13cd5e92066f8ba04ccd4804cbbc727394372ecbd8449b4"
+    },
+    {
+      "path": "附件/d11f0a7c86-已粘贴的文本.txt",
+      "bytes": 18961,
+      "sha256": "818012ece0dd33c13dda6d10e12619e9e18e0d13c227f8d522c5c4aabc34343f"
+    },
+    {
+      "path": "附件/db5f2bf64e-codex-clipboard-0c05c6c2-4b2e-4411-950c-5d506422fa6f.png",
+      "bytes": 87638,
+      "sha256": "8d94158f054d6134feec739bd4626ca883acbe43b6bbd9f213a9c3eef56494a0"
+    },
+    {
+      "path": "附件/e11234bb01-codex-clipboard-3bd11ecb-a29f-467b-8299-21930b805dfd.png",
+      "bytes": 33732,
+      "sha256": "93fb5513b0935308fddc5d48eda25309baa6292f21719eeba2ba5146ed70b470"
+    },
+    {
+      "path": "附件/e93cf6f40f-已粘贴的文本.txt",
+      "bytes": 5482,
+      "sha256": "77af99884ab9751cf584a1cf81ce6eaf4ea593431dd4e626d588aa6c787e6dfb"
+    },
+    {
+      "path": "附件/ed0e54e218-codex-clipboard-45c48655-e398-444b-a227-ac94d4207f56.png",
+      "bytes": 38355,
+      "sha256": "29cf4e57f27aa0bba3c22bab27b2cc360deab7890bbadf6c706dcd7fd287b7d0"
+    },
+    {
+      "path": "附件/f8857ca770-codex-clipboard-410cb781-df6e-4d32-889a-f980a382d381.png",
+      "bytes": 32516,
+      "sha256": "cf83df9e0d9a5a79ed632336bbe3e8025b63ed7a2d1829b24e06149559ddf82d"
+    }
+  ]
+}

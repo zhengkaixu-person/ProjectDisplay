@@ -1,0 +1,229 @@
+package com.zkxproject.project_display.service.project;
+
+
+import com.zkxproject.project_display.entity.Project;
+import com.zkxproject.project_display.exception.BusinessException;
+import com.zkxproject.project_display.mapper.project.ProjectMapper;
+import com.zkxproject.project_display.security.CurrentUser;
+import com.zkxproject.project_display.vo.project.CreateProjectRequest;
+import com.zkxproject.project_display.vo.project.UpdateProjectRequest;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.*;
+
+@Service
+public class ProjectService {
+
+    @Autowired
+    ProjectMapper projectMapper;
+
+    // 创建项目 需要验证管理员权限
+    public String createProject(
+            CurrentUser currentUser,
+            CreateProjectRequest createProjectRequest
+    ){
+        if (currentUser == null) {
+            throw new BusinessException(HttpStatus.UNAUTHORIZED, "请先登录");
+        }
+        if (currentUser == null) {
+            throw new BusinessException(HttpStatus.UNAUTHORIZED, "请先登录");
+        }
+        if(!"admin".equals(currentUser.role())){
+            throw new BusinessException(HttpStatus.FORBIDDEN,"当前用户权限不足");
+        }
+
+
+        String projectId = UUID.randomUUID().toString();
+        String projectName = createProjectRequest.name();
+        String introduce = createProjectRequest.introduce();
+        Integer type = createProjectRequest.type();
+        Integer displayForm= createProjectRequest.displayForm();
+        Integer projectYear = createProjectRequest.projectYear();
+
+        List<Integer> typeList = List.of(1,2,3,4);
+        List<Integer> formList = List.of(1,2,3);
+        if(projectName==null || projectName.isBlank()){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "项目名称不能为空"
+            );
+        }
+
+        if(introduce==null || introduce.isBlank()){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "项目介绍不能为空"
+            );
+        }
+
+        if(type==null || !typeList.contains(type)){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "项目分类参数有误"
+            );
+        }
+
+        if(displayForm==null || !formList.contains(displayForm)){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "展示平台参数有误"
+            );
+        }
+
+        if(projectYear == null){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "项目年份有误"
+            );
+        }
+        try {
+            int insertNum = projectMapper.insertProject(
+                    createProjectRequest
+            );
+            if(insertNum<1){
+                throw new BusinessException(
+                        HttpStatus.INTERNAL_SERVER_ERROR,"数据库出现异常"
+                );
+            }
+        }catch (BusinessException e){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,"项目添加失败"
+            );
+        };
+        return "添加成功";
+    }
+
+
+    // 项目列表搜索项目
+    @Transactional
+    public Map<String,Object> getProject(
+            Integer pageSize,
+            Integer page,
+            String projectName
+    ){
+        int currentPage = page == null ? 1: page;
+        int size = pageSize == null ? 10 : pageSize;
+
+        if(currentPage<1 || size<1 ||size>100){
+            throw new IllegalArgumentException("页码至少为1，每页条数为1-100");
+        }
+        List<Project> list;
+        long total;
+        Map<String,Object> map;
+        try{
+            String name = projectName == null ? "" : projectName;
+            long offset = (long) (currentPage - 1) * size;
+             list =  projectMapper.selectPageByName(
+                    name,offset,size
+            );
+            total = (long)projectMapper.countByName(name);
+            map = new HashMap<>();
+            map.put("total",total);
+            map.put("list",list);
+        }catch (Exception e){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,"查询失败"
+            );
+        }
+        return map;
+    }
+
+    // 删除项目 需要做管理员权限判断
+    public Boolean deleteProject(
+            CurrentUser currentUser,
+            Long projectId
+    ){
+        if (currentUser == null) {
+            throw new BusinessException(HttpStatus.UNAUTHORIZED, "请先登录");
+        }
+        if(!"admin".equals(currentUser.role())){
+            throw new BusinessException(HttpStatus.FORBIDDEN,"当前用户权限不足");
+        }
+
+        if(projectId==null||projectId<0){
+            throw new IllegalArgumentException("删除项目id不能为空");
+        }
+
+        int deleteNum = projectMapper.deleteById(
+                projectId
+        );
+        return deleteNum>=1;
+    }
+
+    // 编辑项目各种信息 需要验证管理员权限
+    public String updateProject(
+            CurrentUser currentUser,
+            UpdateProjectRequest updateProjectRequest
+    ){
+        if(currentUser==null||currentUser.role().trim()!="admin"){
+            throw new BusinessException(
+                    HttpStatus.UNAUTHORIZED,"当前用户权限不足"
+            );
+        }
+        Long projectId = updateProjectRequest.projectId();
+        String projectName = updateProjectRequest.name();
+        String introduce = updateProjectRequest.introduce();
+        Integer type = updateProjectRequest.type();
+        Integer displayForm= updateProjectRequest.displayForm();
+        Integer projectYear = updateProjectRequest.projectYear();
+
+        List<Integer> typeList = List.of(1,2,3,4);
+        List<Integer> formList = List.of(1,2,3);
+
+        if(projectId==null || projectId <=0){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,"项目Id不能为空"
+            );
+        }
+
+        if(projectName==null || projectName.isBlank()){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "项目名称不能为空"
+            );
+        }
+
+        if(introduce==null || introduce.isBlank()){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "项目介绍不能为空"
+            );
+        }
+
+        if(type==null || !typeList.contains(type)){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "项目分类参数有误"
+            );
+        }
+
+        if(displayForm==null || !formList.contains(displayForm)){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "展示平台参数有误"
+            );
+        }
+
+        if(projectYear == null){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "项目年份有误"
+            );
+        }
+        int updateNum = projectMapper.updateById(
+                updateProjectRequest
+        );
+        if(updateNum<1){
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,"修改失败"
+            );
+        }
+
+        return "修改成功";
+
+    }
+}
